@@ -4,4 +4,9 @@ fmt_file = "gf.csv"
 
 
 class Column:
-    Given = "Amount"
+    GIVEN = "Amount"
+    FAMILY_ID = "Family ID"
+    TEMP = "Temp"
+    REPLACED_NAME = "Primary Contact and Spouse"
+    NAME = "Name(s)"
+    EMAIL = "Email"
