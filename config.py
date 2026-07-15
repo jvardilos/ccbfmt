@@ -1,12 +1,9 @@
-givings_file = "givings.csv"
-families_file = "families.csv"
+givings_file = "ytd-givings-june.csv"
 fmt_file = "gf.csv"
 
 
 class Column:
-    GIVEN = "Amount"
-    FAMILY_ID = "Family ID"
-    TEMP = "Temp"
-    REPLACED_NAME = "Primary Contact and Spouse"
-    NAME = "Name(s)"
+    GIVEN = "Total"
+    REPLACED_NAME = "Full Name(s)"
+    NAME = "First Name(s)"
     EMAIL = "Email"

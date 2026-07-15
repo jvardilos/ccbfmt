@@ -1,7 +1,7 @@
 import pandas as pd
 import csv
 
-from config import givings_file, families_file, fmt_file, Column
+from config import givings_file, fmt_file, Column
 
 
 def convert_to_dollar(df):
@@ -9,35 +9,14 @@ def convert_to_dollar(df):
     return df
 
 
-def remove_zeros(df):
-    return df[df[Column.GIVEN] != 0]
-
-
-def clean_names(n):
-    names = str(n).split(" & ")
+def clean_names(n, sep):
+    names = str(n).split(sep)
     return names[0] + " and " + names[1] if len(names) > 1 else names[0]
 
 
-def get_contacts(givings, families):
-    # replace/new column of names of primary/spouse by family id found in families list
-
-    givings[Column.TEMP] = givings.groupby(Column.FAMILY_ID).cumcount()
-    families[Column.TEMP] = families.groupby(Column.FAMILY_ID).cumcount()
-
-    contacts = givings.merge(
-        families[[Column.FAMILY_ID, Column.REPLACED_NAME, Column.TEMP]],
-        on=[Column.FAMILY_ID, Column.TEMP],
-        how="left",
-    ).drop(columns=[Column.TEMP])
-
-    return contacts
-
-
-def fmt(g, f):
-
-    g = get_contacts(g, f)
-
-    g[Column.REPLACED_NAME] = g[Column.REPLACED_NAME].apply(clean_names)
+def fmt(g):
+    g[Column.NAME] = g[Column.NAME].apply(lambda n: clean_names(n, ", "))
+    g[Column.REPLACED_NAME] = g[Column.REPLACED_NAME].apply(lambda n: clean_names(n, " & "))
     g = g[g[Column.GIVEN] != 0]
     g = convert_to_dollar(g)
 
@@ -47,7 +26,7 @@ def fmt(g, f):
 def create_csv(title, df):
     try:
         cols = [
-            Column.FAMILY_ID,
+            Column.NAME,
             Column.REPLACED_NAME,
             Column.GIVEN,
             Column.EMAIL,
@@ -66,11 +45,10 @@ def create_csv(title, df):
 def main():
     try:
         givings = pd.read_csv(givings_file, encoding="utf-8-sig")
-        families = pd.read_csv(families_file, encoding="utf-8-sig")
-        f = fmt(givings, families)
+        f = fmt(givings)
         create_csv(fmt_file, f)
     except FileNotFoundError:
-        print("Error: {} or {} not found.".format(givings_file, families_file))
+        print("Error: {} not found.".format(givings_file))
     except pd.errors.EmptyDataError:
         print("Error: No data in the file.")
     except Exception as e:
