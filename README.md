@@ -1,6 +1,6 @@
-# Formats CCB giving data into pretty printed fields.
+# Formats CCB giving data into pretty printed fields
 
-## Requirements:
+## Requirements
 
 - Python3
 - pip3
@@ -11,7 +11,7 @@
   brew install python3
   ```
 
-## Init Environment:
+## Init Environment
 
 1. Create a virtual environment for pandas
 
@@ -27,18 +27,17 @@
      source deps/bin/activate
      ```
 
-2. Drop your giving csv into this directory and rename the `families_file` and `givings_file` variables in `config.py`
+2. Drop your giving csv into this directory and rename the `givings_file` variable in `config.py`
 
    ```python
-   families_file = "<your csv>.csv"
-   givings_file = "<your csv>.csv"
+   givings_file = "transaction_summary.csv"
    ```
 
 - NOTE: do not check in sensitive files
 
-3. Put the date range you want in `config.py` to split pledgers on this campaign, delete this function if you do not need this in `filters`.
+1. Put the date range you want in `config.py` to split pledgers on this campaign, delete this function if you do not need this in `filters`.
 
-4. From the "Pledge and Giving Summary" the "Unpledged Given (all-time)" and "Pledged Given(all-time)" can be filled into `config.py` for some data validation in `pledged` & `given`
+2. From the "Pledge and Giving Summary" the "Unpledged Given (all-time)" and "Pledged Given(all-time)" can be filled into `config.py` for some data validation in `pledged` & `given`
 
 ## Run Formatter
 
